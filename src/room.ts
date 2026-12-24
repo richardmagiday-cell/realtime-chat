@@ -18,9 +18,9 @@ export interface Replay {
  * Message ids increase by one per room, so a client that remembers the last
  * id it saw can ask for exactly the messages it missed while disconnected.
  */
-export class Room {
+export class Room<M extends Member = Member> {
   readonly name: string;
-  readonly members = new Set<Member>();
+  readonly members = new Set<M>();
   private readonly history: ChatMessage[] = [];
   private readonly byClientId = new Map<string, ChatMessage>();
   private readonly capacity: number;
@@ -40,7 +40,7 @@ export class Room {
     return [...this.members].map((m) => m.name).sort((a, b) => a.localeCompare(b));
   }
 
-  find(name: string): Member | undefined {
+  find(name: string): M | undefined {
     const key = name.toLocaleLowerCase();
     for (const member of this.members) {
       if (member.name.toLocaleLowerCase() === key) return member;
@@ -54,7 +54,7 @@ export class Room {
    * newcomer is the same tab reconnecting: that member is returned as `evict`
    * so the caller can drop the stale connection. Otherwise a number is added.
    */
-  claimName(wanted: string, token: string | undefined): { name: string; evict?: Member } {
+  claimName(wanted: string, token: string | undefined): { name: string; evict?: M } {
     const holder = this.find(wanted);
     if (holder === undefined) return { name: wanted };
     if (token !== undefined && holder.token === token) return { name: holder.name, evict: holder };

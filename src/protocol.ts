@@ -41,7 +41,8 @@ export type ErrorCode =
   | "too-long"
   | "not-joined"
   | "rate-limited"
-  | "replaced";
+  | "replaced"
+  | "room-limit";
 
 export type ServerMessage =
   | {
