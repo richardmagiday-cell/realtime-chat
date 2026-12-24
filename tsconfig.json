@@ -15,5 +15,5 @@
     "checkJs": true,
     "skipLibCheck": true
   },
-  "include": ["src", "test", "public/js"]
+  "include": ["src", "test", "public/js", "scripts"]
 }
