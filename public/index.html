@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realtime Chat</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <main id="join-view" class="join">
+      <form id="join-form" class="card" autocomplete="off">
+        <h1>Realtime Chat</h1>
+        <p class="muted">Pick a name and a room. Share the room link with anyone you want to talk to.</p>
+        <label>
+          Your name
+          <input id="join-name" name="name" required maxlength="24" placeholder="e.g. Ada" />
+        </label>
+        <label>
+          Room
+          <input id="join-room" name="room" required maxlength="32" placeholder="lobby" />
+        </label>
+        <p id="join-error" class="error" role="alert" hidden></p>
+        <button type="submit">Join room</button>
+      </form>
+    </main>
+
+    <div id="chat-view" class="chat" hidden>
+      <header class="topbar">
+        <div class="room-title">
+          <span class="hash" aria-hidden="true">#</span><span id="room-name"></span>
+        </div>
+        <div class="topbar-actions">
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+          <button id="copy-link" type="button" class="ghost">Copy link</button>
+          <button id="leave" type="button" class="ghost">Leave</button>
+        </div>
+      </header>
+
+      <aside class="members" aria-labelledby="members-heading">
+        <h2 id="members-heading">Online <span id="member-count"></span></h2>
+        <ul id="member-list"></ul>
+      </aside>
+
+      <section class="conversation" aria-label="Messages">
+        <ol id="messages" class="messages" aria-live="polite"></ol>
+        <button id="jump" type="button" class="jump" hidden>New messages ↓</button>
+      </section>
+
+      <footer class="composer">
+        <p id="typing" class="typing" aria-live="polite"></p>
+        <form id="send-form">
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Message" aria-label="Message"></textarea>
+          <button type="submit">Send</button>
+        </form>
+        <p id="counter" class="counter" hidden></p>
+      </footer>
+    </div>
+  </body>
+</html>
