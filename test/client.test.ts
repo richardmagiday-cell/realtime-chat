@@ -31,8 +31,10 @@ test("replayed and live messages merge without duplicates, in id order", () => {
 test("a server restart (new epoch) drops old ids but keeps unsent messages", () => {
   const t = new Timeline();
   t.welcome("e1", [msg(7)], false);
+  assert.equal(t.restarted, false, "the first welcome is not a restart");
   t.queue("c1", "still mine", 1);
   t.welcome("e2", [msg(1, "Bob")], false);
+  assert.equal(t.restarted, true);
   assert.deepEqual(t.items().confirmed.map((m) => m.id), [1]);
   assert.deepEqual(t.outbox().map((p) => p.clientId), ["c1"]);
   assert.equal(t.lastId, 1);

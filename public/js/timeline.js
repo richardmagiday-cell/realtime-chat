@@ -27,6 +27,8 @@ export class Timeline {
     /** id of the first message after a stretch that could not be replayed */
     /** @type {number | null} */
     this.gapBefore = null;
+    /** set when the server restarted while we were in the room, losing its history */
+    this.restarted = false;
   }
 
   /** What to send with a join so the server replays only what we missed. */
@@ -44,6 +46,7 @@ export class Timeline {
    */
   welcome(epoch, history, gap) {
     if (this.epoch !== epoch) {
+      if (this.epoch !== null) this.restarted = true;
       this.confirmed.clear();
       this.lastId = 0;
       this.gapBefore = null;
